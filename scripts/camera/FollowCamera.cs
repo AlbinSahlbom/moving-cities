@@ -23,7 +23,7 @@ public partial class FollowCamera : Node3D
     [Export] public float MaxPitchDegrees { get; set; } = -10f;
 
     [ExportGroup("Zoom (m)")]
-    [Export] public float MinDistance { get; set; } = 40f;
+    [Export] public float MinDistance { get; set; } = 35f;
     [Export] public float MaxDistance { get; set; } = 180f;
     /// <summary>Each wheel step changes the distance by this share.</summary>
     [Export] public float ZoomStep { get; set; } = 0.12f;
