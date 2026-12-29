@@ -27,6 +27,8 @@ public partial class CargoCheck : Node
         var city = scene.GetNode<City>("City");
         var cargo = Cargo.FindOn(city)!;
         var meter = DriveMeter.FindOn(city)!;
+        float topSpeed = city.Driving.MaxForwardSpeed;
+        float burnRate = cargo.Settings.FuelPerMetre;
         var hud = scene.GetNode<ResourceHud>("Hud");
         string Text(string name) => hud.GetNode<Label>("%" + name).Text;
         Node? Item(string name) => scene.GetNodeOrNull("Pickups/" + name);
@@ -54,7 +56,7 @@ public partial class CargoCheck : Node
             return Item("Fuel3") == null;
         });
         Check("4.1 fuel pickup adds 25 and disappears", Mathf.Abs(gained - 25f) < 0.02f, gained);
-        Check("4.2 speed on screen matches top speed", Text("Speed") == $"Speed  {14f:0.0} m/s", Text("Speed"));
+        Check("4.2 speed on screen matches top speed", Text("Speed") == $"Speed  {topSpeed:0.0} m/s", Text("Speed"));
 
         string message = "";
         cargo.Refused += text => message = text;
@@ -69,7 +71,7 @@ public partial class CargoCheck : Node
         float fuel = cargo.Fuel;
         await Frames(120);
         float metres = city.GlobalPosition.DistanceTo(from);
-        Check("6.1 fuel falls by distance times rate", Mathf.Abs(fuel - cargo.Fuel - metres * 0.05f) < 0.01f, $"{metres} m, {fuel - cargo.Fuel} fuel");
+        Check("6.1 fuel falls by distance times rate", Mathf.Abs(fuel - cargo.Fuel - metres * burnRate) < 0.01f, $"{metres} m, {fuel - cargo.Fuel} fuel");
 
         Hold(Key.W, false);
         await Until(() => meter.Speed == 0f);
@@ -86,12 +88,12 @@ public partial class CargoCheck : Node
         Hold(Key.W, true);
         await Until(() => cargo.IsFuelOut, 60 * 200);
         await Frames(900);
-        Check("6.2 crawls at a fifth of top speed", Mathf.Abs(meter.Speed - 14f / 5f) < 0.02f, meter.Speed);
+        Check("6.2 crawls at a fifth of top speed", Mathf.Abs(meter.Speed - topSpeed / 5f) < 0.02f, meter.Speed);
         Check("6.2 player sees that fuel is out", Text("Fuel") == "Fuel  0: out of fuel, crawling", Text("Fuel"));
         await Shot("out_of_fuel");
         cargo.AddFuel(10f);
         await Frames(480);
-        Check("6.2 full speed returns with fuel", Mathf.Abs(meter.Speed - 14f) < 0.02f, meter.Speed);
+        Check("6.2 full speed returns with fuel", Mathf.Abs(meter.Speed - topSpeed) < 0.02f, meter.Speed);
         Hold(Key.W, false);
 
         // Rules checked directly on the cargo class.
