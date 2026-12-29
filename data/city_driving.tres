@@ -4,12 +4,12 @@
 
 [resource]
 script = ExtResource("1")
-MaxForwardSpeed = 22.0
-MaxReverseSpeed = 9.0
-Acceleration = 5.0
-CoastDeceleration = 4.0
-BrakeDeceleration = 8.0
-TurnRateAtLowSpeed = 28.0
-TurnRateAtTopSpeed = 16.0
-TurnAcceleration = 30.0
+MaxForwardSpeed = 40.0
+MaxReverseSpeed = 16.0
+Acceleration = 10.0
+CoastDeceleration = 8.0
+BrakeDeceleration = 16.0
+TurnRateAtLowSpeed = 50.0
+TurnRateAtTopSpeed = 32.0
+TurnAcceleration = 80.0
 FullTurnSpeed = 3.0
