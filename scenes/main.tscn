@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/follow_camera.tscn" id="2"]
 [ext_resource type="Shader" path="res://scenes/ground_grid.gdshader" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/cargo/resource_hud.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/cargo/starter_pickups.tscn" id="5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 sky_top_color = Color(0.38, 0.5, 0.62, 1)
@@ -56,3 +58,8 @@ mesh = SubResource("ground_mesh")
 
 [node name="FollowCamera" parent="." node_paths=PackedStringArray("Target") instance=ExtResource("2")]
 Target = NodePath("../City")
+
+[node name="Pickups" parent="." instance=ExtResource("5")]
+
+[node name="Hud" parent="." node_paths=PackedStringArray("City") instance=ExtResource("4")]
+City = NodePath("../City")

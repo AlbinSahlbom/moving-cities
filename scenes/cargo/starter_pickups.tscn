@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/cargo/scrap_pickup.tscn" id="scrap"]
+[ext_resource type="PackedScene" path="res://scenes/cargo/fuel_pickup.tscn" id="fuel"]
+
+[node name="Pickups" type="Node3D"]
+
+[node name="Scrap1" parent="." instance=ExtResource("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="Scrap2" parent="." instance=ExtResource("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -80)
+
+[node name="Fuel3" parent="." instance=ExtResource("fuel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -110)
+
+[node name="Scrap4" parent="." instance=ExtResource("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -140)
+
+[node name="Scrap5" parent="." instance=ExtResource("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -170)
+
+[node name="Scrap6" parent="." instance=ExtResource("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -200)
+
+[node name="Scrap7" parent="." instance=ExtResource("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -240)
+
+[node name="Scrap8" parent="." instance=ExtResource("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -90)
+
+[node name="Fuel9" parent="." instance=ExtResource("fuel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, -150)
+
+[node name="Scrap10" parent="." instance=ExtResource("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 0, -120)
+
+[node name="Fuel11" parent="." instance=ExtResource("fuel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 0, -220)
+
+[node name="Scrap12" parent="." instance=ExtResource("scrap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -260)

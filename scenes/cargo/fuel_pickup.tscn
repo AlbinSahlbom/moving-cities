@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo/Pickup.cs" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(0.85, 0.12, 0.1, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="mesh"]
+material = SubResource("mat")
+top_radius = 1.8
+bottom_radius = 1.8
+height = 4.0
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(5, 4, 5)
+
+[node name="FuelPickup" type="Area3D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1")
+Kind = 1
+Amount = 25.0
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("shape")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CargoSettings" format=3]
+
+[ext_resource type="Script" path="res://scripts/cargo/CargoSettings.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+HoldCapacity = 100
+FuelTankSize = 100.0
+StartScrap = 0
+StartFuel = 60.0
+FuelUsesHold = false
+FuelPerMetre = 0.05
+EmptyFuelSpeedFactor = 0.2
