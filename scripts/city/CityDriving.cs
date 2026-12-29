@@ -21,10 +21,10 @@ public partial class CityDriving : Resource
     [Export(PropertyHint.Range, "0.1,20,0.1")] public float BrakeDeceleration { get; set; } = 16f;
 
     [ExportGroup("Hills")]
-    /// <summary>Share of top speed lost per unit of slope: 2.6 means a 20 % climb costs 52 %.</summary>
-    [Export(PropertyHint.Range, "0,8,0.1")] public float HillSlowdown { get; set; } = 2.6f;
+    /// <summary>Share of top speed lost per unit of slope: 1.2 means a 20 % climb costs 24 %.</summary>
+    [Export(PropertyHint.Range, "0,8,0.1")] public float HillSlowdown { get; set; } = 1.2f;
     /// <summary>A climb never takes the city below this share of top speed.</summary>
-    [Export(PropertyHint.Range, "0.05,1,0.05")] public float SlowestClimb { get; set; } = 0.3f;
+    [Export(PropertyHint.Range, "0.05,1,0.05")] public float SlowestClimb { get; set; } = 0.6f;
 
     [ExportGroup("Turning (degrees per second)")]
     [Export(PropertyHint.Range, "0,90,0.5")] public float TurnRateAtLowSpeed { get; set; } = 50f;
