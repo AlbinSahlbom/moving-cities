@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/follow_camera.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/cargo/resource_hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/cargo/starter_pickups.tscn" id="4"]
+
+[sub_resource type="WorldBoundaryShape3D" id="ground_shape"]
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+size = Vector2(8000, 8000)
+
+[node name="FlatGround" type="Node3D"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-45, -50, 0)
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+
+[node name="City" parent="." instance=ExtResource("1")]
+
+[node name="FollowCamera" parent="." node_paths=PackedStringArray("Target") instance=ExtResource("2")]
+Target = NodePath("../City")
+
+[node name="Pickups" parent="." instance=ExtResource("4")]
+
+[node name="Hud" parent="." node_paths=PackedStringArray("City") instance=ExtResource("3")]
+City = NodePath("../City")

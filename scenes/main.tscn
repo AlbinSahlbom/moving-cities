@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/follow_camera.tscn" id="2"]
-[ext_resource type="Shader" path="res://scenes/ground_grid.gdshader" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/cargo/resource_hud.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/cargo/starter_pickups.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/map/test_map.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/town/town.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/map/GroundSnap.cs" id="8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 sky_top_color = Color(0.38, 0.5, 0.62, 1)
@@ -25,15 +27,6 @@ fog_light_color = Color(0.75, 0.7, 0.6, 1)
 fog_density = 0.0008
 fog_sky_affect = 0.0
 
-[sub_resource type="WorldBoundaryShape3D" id="ground_shape"]
-
-[sub_resource type="ShaderMaterial" id="ground_material"]
-shader = ExtResource("3")
-
-[sub_resource type="PlaneMesh" id="ground_mesh"]
-material = SubResource("ground_material")
-size = Vector2(8000, 8000)
-
 [node name="Main" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -44,15 +37,10 @@ rotation_degrees = Vector3(-45, -50, 0)
 shadow_enabled = true
 directional_shadow_max_distance = 400.0
 
-[node name="Ground" type="StaticBody3D" parent="."]
-collision_layer = 1
-collision_mask = 0
+[node name="TestMap" parent="." instance=ExtResource("6")]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
-shape = SubResource("ground_shape")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
-mesh = SubResource("ground_mesh")
+[node name="Town" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 0, -190)
 
 [node name="City" parent="." instance=ExtResource("1")]
 
@@ -60,6 +48,10 @@ mesh = SubResource("ground_mesh")
 Target = NodePath("../City")
 
 [node name="Pickups" parent="." instance=ExtResource("5")]
+
+[node name="PickupsOnGround" type="Node" parent="." node_paths=PackedStringArray("Target")]
+script = ExtResource("8")
+Target = NodePath("../Pickups")
 
 [node name="Hud" parent="." node_paths=PackedStringArray("City") instance=ExtResource("4")]
 City = NodePath("../City")

@@ -16,19 +16,34 @@ public partial class City : CharacterBody3D
     /// <summary>Current turn in degrees per second. Positive is to the left.</summary>
     public float TurnRate { get; private set; }
 
+    /// <summary>Share of top speed left by the slope under the city. 1 on level ground and downhill.</summary>
+    public float HillFactor { get; private set; } = 1f;
+
+    private Node3D _model = null!;
+
     private readonly float _gravity =
         (float)ProjectSettings.GetSetting("physics/3d/default_gravity");
+
+    public override void _Ready()
+    {
+        _model = GetNode<Node3D>("Model");
+        if (Terrain.Current == null) return;
+        // On the map the height function carries the city, so it must not also collide with the ground.
+        SetCollisionMaskValue(1, false);
+        SitOnTerrain();
+    }
 
     public override void _PhysicsProcess(double delta)
     {
         float dt = (float)delta;
+        bool onTerrain = Terrain.Current != null;
 
         UpdateSpeed(Input.GetAxis("drive_back", "drive_forward"), dt);
         UpdateTurn(Input.GetAxis("steer_right", "steer_left"), dt);
         RotateY(Mathf.DegToRad(TurnRate) * dt);
 
         Vector3 forward = -GlobalBasis.Z;
-        float fall = IsOnFloor() ? 0f : Velocity.Y - _gravity * dt;
+        float fall = onTerrain || IsOnFloor() ? 0f : Velocity.Y - _gravity * dt;
         Velocity = forward * Speed + Vector3.Up * fall;
         MoveAndSlide();
 
@@ -38,12 +53,26 @@ public partial class City : CharacterBody3D
             float moved = GetRealVelocity().Dot(forward);
             Speed = Speed >= 0f ? Mathf.Clamp(moved, 0f, Speed) : Mathf.Clamp(moved, Speed, 0f);
         }
+
+        if (onTerrain) SitOnTerrain();
+    }
+
+    private void SitOnTerrain()
+    {
+        Vector3 p = GlobalPosition;
+        p.Y = Terrain.Height(p.X, p.Z);
+        GlobalPosition = p;
+        // Only the model leans. A leaning collision shape gets caught on rocks.
+        _model.GlobalBasis = Terrain.AlignToGround(p, GlobalRotation.Y, 14f);
     }
 
     private void UpdateSpeed(float drive, float dt)
     {
+        HillFactor = Terrain.Current == null ? 1f : Terrain.SpeedFactor(
+            GlobalPosition, GlobalBasis.Z * (drive < 0f ? 1f : -1f), Driving.HillSlowdown, Driving.SlowestClimb);
+
         float topSpeed = drive >= 0f ? Driving.MaxForwardSpeed : Driving.MaxReverseSpeed;
-        float target = drive * topSpeed * TopSpeedFactor;
+        float target = drive * topSpeed * TopSpeedFactor * HillFactor;
 
         bool braking = drive * Speed < 0f;
         bool speedingUp = !braking && Mathf.Abs(target) > Mathf.Abs(Speed);
