@@ -5,7 +5,7 @@ using Godot;
 namespace MovingCities;
 
 /// <summary>
-/// Drives the main scene with simulated key presses and checks tasks 4.1, 4.2, 5.1, 6.1 and 6.2.
+/// Drives on flat ground, so hills do not change the numbers, with simulated key presses and checks tasks 4.1, 4.2, 5.1, 6.1 and 6.2.
 /// Run: godot --headless --fixed-fps 60 --path . res://scenes/tests/cargo_check.tscn
 /// </summary>
 public partial class CargoCheck : Node
@@ -22,7 +22,7 @@ public partial class CargoCheck : Node
 
     private async Task Run()
     {
-        var scene = GD.Load<PackedScene>("res://scenes/main.tscn").Instantiate<Node3D>();
+        var scene = GD.Load<PackedScene>("res://scenes/tests/flat_ground.tscn").Instantiate<Node3D>();
         AddChild(scene);
         var city = scene.GetNode<City>("City");
         var cargo = Cargo.FindOn(city)!;

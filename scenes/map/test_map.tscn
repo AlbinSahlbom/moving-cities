@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/map/Terrain.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/map/RockField.cs" id="2"]
+[ext_resource type="Script" path="res://scripts/map/MapNavigation.cs" id="3"]
+
+[node name="TestMap" type="Node3D"]
+
+[node name="Terrain" type="Node3D" parent="."]
+script = ExtResource("1")
+
+[node name="Rocks" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+script = ExtResource("3")
