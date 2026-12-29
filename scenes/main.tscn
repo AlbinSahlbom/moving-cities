@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/map/test_map.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/town/town.tscn" id="7"]
 [ext_resource type="Script" path="res://scripts/map/GroundSnap.cs" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/mission/mission.tscn" id="9"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 sky_top_color = Color(0.38, 0.5, 0.62, 1)
@@ -54,4 +55,7 @@ script = ExtResource("8")
 Target = NodePath("../Pickups")
 
 [node name="Hud" parent="." node_paths=PackedStringArray("City") instance=ExtResource("4")]
+City = NodePath("../City")
+
+[node name="Mission" parent="." node_paths=PackedStringArray("City") instance=ExtResource("9")]
 City = NodePath("../City")

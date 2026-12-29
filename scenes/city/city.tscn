@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://scripts/cargo/Cargo.cs" id="3"]
 [ext_resource type="Script" path="res://scripts/cargo/DriveMeter.cs" id="4"]
 [ext_resource type="Resource" path="res://data/cargo/cargo_settings.tres" id="5"]
+[ext_resource type="Script" path="res://scripts/city/CityHealth.cs" id="6"]
+[ext_resource type="Resource" path="res://data/city_health.tres" id="7"]
 
 [sub_resource type="StandardMaterial3D" id="mat_hull"]
 albedo_color = Color(0.27, 0.25, 0.24, 1)
@@ -137,3 +139,7 @@ Settings = ExtResource("5")
 
 [node name="DriveMeter" type="Node" parent="."]
 script = ExtResource("4")
+
+[node name="CityHealth" type="Node" parent="."]
+script = ExtResource("6")
+Settings = ExtResource("7")

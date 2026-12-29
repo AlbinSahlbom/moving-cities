@@ -5,6 +5,11 @@ namespace MovingCities;
 /// <summary>The player's city. Forward is -Z and the origin is at ground level.</summary>
 public partial class City : CharacterBody3D
 {
+    /// <summary>
+    /// Sent on every physics frame that the city pushes against a rock, with the speed in m/s straight into it.
+    /// </summary>
+    [Signal] public delegate void TouchedRockEventHandler(float impactSpeed);
+
     [Export] public CityDriving Driving { get; set; } = null!;
 
     /// <summary>Multiplies top speed in both directions, for example 0.2 when fuel is out.</summary>
@@ -45,7 +50,9 @@ public partial class City : CharacterBody3D
         Vector3 forward = -GlobalBasis.Z;
         float fall = onTerrain || IsOnFloor() ? 0f : Velocity.Y - _gravity * dt;
         Velocity = forward * Speed + Vector3.Up * fall;
+        Vector3 wanted = Velocity;
         MoveAndSlide();
+        ReportRocks(wanted);
 
         // Hitting a wall costs the speed it blocked, so the city does not push on at full speed.
         if (IsOnWall())
@@ -55,6 +62,19 @@ public partial class City : CharacterBody3D
         }
 
         if (onTerrain) SitOnTerrain();
+    }
+
+    // MoveAndSlide changes Velocity when it hits something, so this needs the velocity from before.
+    private void ReportRocks(Vector3 velocity)
+    {
+        float hardest = -1f;
+        for (int i = 0; i < GetSlideCollisionCount(); i++)
+        {
+            KinematicCollision3D hit = GetSlideCollision(i);
+            if (hit.GetCollider() is Node node && node.IsInGroup(RockField.Group))
+                hardest = Mathf.Max(hardest, -velocity.Dot(hit.GetNormal()));
+        }
+        if (hardest >= 0f) EmitSignal(SignalName.TouchedRock, hardest);
     }
 
     private void SitOnTerrain()

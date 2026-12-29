@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HealthSettings" format=3]
+
+[ext_resource type="Script" path="res://scripts/city/HealthSettings.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+MaxHealth = 100.0
+SafeImpactSpeed = 10.0
+DamagePerSpeed = 1.3
+NewHitDelay = 0.5

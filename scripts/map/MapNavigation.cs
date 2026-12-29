@@ -50,6 +50,7 @@ public partial class MapNavigation : NavigationRegion3D
 
         NavigationServer3D.BakeFromSourceGeometryDataAsync(mesh, source, Callable.From(() =>
         {
+            if (!IsInstanceValid(this)) return; // The mission was restarted before the bake finished.
             NavigationMesh = mesh;
             EmitSignal(SignalName.Baked);
         }));
