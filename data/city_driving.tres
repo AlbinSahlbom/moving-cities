@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CityDriving" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/city/CityDriving.cs" id="1"]
+
+[resource]
+script = ExtResource("1")
+MaxForwardSpeed = 40.0
+MaxReverseSpeed = 16.0
+Acceleration = 10.0
+CoastDeceleration = 8.0
+BrakeDeceleration = 16.0
+TurnRateAtLowSpeed = 50.0
+TurnRateAtTopSpeed = 32.0
+TurnAcceleration = 80.0
+FullTurnSpeed = 3.0

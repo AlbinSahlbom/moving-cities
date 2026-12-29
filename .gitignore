@@ -1,0 +1,8 @@
+.godot/
+.mono/
+bin/
+obj/
+/builds/
+*.user
+.vs/
+.idea/
