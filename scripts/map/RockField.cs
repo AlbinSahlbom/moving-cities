@@ -9,6 +9,9 @@ public readonly record struct Rock(Vector2 Position, float Radius, float Height)
 /// <summary>Scatters rocks that stop the city. Same seed, same rocks, every run.</summary>
 public partial class RockField : Node3D
 {
+    /// <summary>Every rock body is in this group. The invisible walls at the map edge are not, so they do no damage.</summary>
+    public const string Group = "rocks";
+
     // GUESS: number, size and spacing. Gap leaves room for a city 24 m wide and 36 m long.
     private const int Count = 1700;
     private const int Seed = 7;
@@ -78,6 +81,7 @@ public partial class RockField : Node3D
                     RadialSegments = 8, Rings = 1, Material = material,
                 },
             });
+            body.AddToGroup(Group);
             AddChild(body);
         }
     }
