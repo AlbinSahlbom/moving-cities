@@ -9,5 +9,5 @@ FuelTankSize = 100.0
 StartScrap = 0
 StartFuel = 60.0
 FuelUsesHold = false
-FuelPerMetre = 0.05
+FuelPerMetre = 0.02
 EmptyFuelSpeedFactor = 0.2

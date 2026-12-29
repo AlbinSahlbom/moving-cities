@@ -42,6 +42,9 @@ public partial class CargoCheck : Node
             Text("Scrap") == "Scrap  0 / 100" && Text("Fuel") == "Fuel  60 / 100" && Text("Speed") == $"Speed  {0f:0.0} m/s",
             $"{Text("Scrap")} | {Text("Fuel")} | {Text("Speed")}");
 
+        string message = "";
+        cargo.Refused += text => message = text;
+
         Hold(Key.W, true);
         await Until(() => cargo.Scrap > 0);
         await Frames(2);
@@ -56,16 +59,17 @@ public partial class CargoCheck : Node
             return Item("Fuel3") == null;
         });
         Check("4.1 fuel pickup adds 25 and disappears", Mathf.Abs(gained - 25f) < 0.02f, gained);
-        Check("4.2 speed on screen matches top speed", Text("Speed") == $"Speed  {topSpeed:0.0} m/s", Text("Speed"));
 
-        string message = "";
-        cargo.Refused += text => message = text;
         await Until(() => message != "");
         await Frames(2);
         Check("5.1 full hold stops at 100", cargo.Scrap == 100, cargo.Scrap);
         Check("5.1 extra scrap stays on the ground", Item("Scrap7") is Pickup { Amount: 20f }, Item("Scrap7"));
         Check("5.1 player is told why", Text("Message") == "Hold full (100 / 100). 20 scrap left on the ground.", Text("Message"));
         await Shot("hold_full");
+
+        await Until(() => Mathf.Abs(meter.Speed - topSpeed) < 0.02f);
+        await Frames(2);
+        Check("4.2 speed on screen matches top speed", Text("Speed") == $"Speed  {topSpeed:0.0} m/s", Text("Speed"));
 
         Vector3 from = city.GlobalPosition;
         float fuel = cargo.Fuel;
@@ -86,7 +90,8 @@ public partial class CargoCheck : Node
         await Until(() => meter.Speed == 0f);
 
         Hold(Key.W, true);
-        await Until(() => cargo.IsFuelOut, 60 * 200);
+        cargo.BurnFuel(cargo.Fuel - 3f); // Skips a long drive; the last 3 units are really driven.
+        await Until(() => cargo.IsFuelOut);
         await Frames(900);
         Check("6.2 crawls at a fifth of top speed", Mathf.Abs(meter.Speed - topSpeed / 5f) < 0.02f, meter.Speed);
         Check("6.2 player sees that fuel is out", Text("Fuel") == "Fuel  0: out of fuel, crawling", Text("Fuel"));
