@@ -68,7 +68,7 @@ public partial class Cargo : Node
         }
         if (taken < amount)
         {
-            string why = Fuel >= FuelTankSize ? "Fuel tank full" : "Hold full";
+            string why = Fuel >= FuelTankSize ? "Fuel tank full" : $"Hold full ({HoldUsed} / {HoldCapacity})";
             EmitSignal(SignalName.Refused, $"{why}. {Mathf.CeilToInt(amount - taken)} fuel left on the ground.");
         }
         return taken;

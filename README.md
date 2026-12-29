@@ -18,7 +18,7 @@ Import `project.godot` in Godot and press F5.
 ## Tune it
 
 - Driving: `data/city_driving.tres` in the inspector.
-- Scrap, fuel and hold: `data/cargo/cargo_settings.tres`. `FuelUsesHold` decides whether fuel takes hold space.
+- Scrap, fuel and hold: `data/cargo/cargo_settings.tres`. Scrap and fuel share the hold; `FuelUsesHold` turns that off.
 - Pickup size: `Amount` on each pickup, or on the two scenes in `scenes/cargo/` for all of them.
 - Camera: the exported values on `scenes/follow_camera.tscn`.
 

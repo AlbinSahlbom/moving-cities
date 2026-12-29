@@ -2,19 +2,20 @@ using Godot;
 
 namespace MovingCities;
 
-/// <summary>Shows scrap, fuel and speed, and tells the player why something was left behind.</summary>
+/// <summary>Shows the hold, scrap, fuel and speed, and tells the player why something was left behind.</summary>
 [GlobalClass]
 public partial class ResourceHud : CanvasLayer
 {
     [Export] public Node3D? City { get; set; }
     [Export] public float MessageSeconds { get; set; } = 4f;
 
-    private Label _scrap = null!, _fuel = null!, _speed = null!, _message = null!;
+    private Label _hold = null!, _scrap = null!, _fuel = null!, _speed = null!, _message = null!;
     private Cargo? _cargo;
     private double _messageLeft;
 
     public override void _Ready()
     {
+        _hold = GetNode<Label>("%Hold");
         _scrap = GetNode<Label>("%Scrap");
         _fuel = GetNode<Label>("%Fuel");
         _speed = GetNode<Label>("%Speed");
@@ -45,9 +46,8 @@ public partial class ResourceHud : CanvasLayer
     private void ShowCargo()
     {
         if (_cargo == null) return;
-        _scrap.Text = _cargo.Settings.FuelUsesHold
-            ? $"Scrap  {_cargo.Scrap}   (hold {_cargo.HoldUsed} / {_cargo.HoldCapacity})"
-            : $"Scrap  {_cargo.Scrap} / {_cargo.HoldCapacity}";
+        _hold.Text = $"Hold  {_cargo.HoldUsed} / {_cargo.HoldCapacity}";
+        _scrap.Text = $"Scrap  {_cargo.Scrap}";
         // Rounded up, so 0 is shown only when the tank is really empty.
         _fuel.Text = _cargo.IsFuelOut
             ? "Fuel  0: out of fuel, crawling"

@@ -6,13 +6,14 @@ namespace MovingCities;
 [GlobalClass]
 public partial class CargoSettings : Resource
 {
-    [Export] public int HoldCapacity { get; set; } = 100;
+    /// <summary>Shared by scrap and fuel. 150 fits a full tank of 100 and 50 scrap.</summary>
+    [Export] public int HoldCapacity { get; set; } = 150;
     [Export] public float FuelTankSize { get; set; } = 100f;
     [Export] public int StartScrap { get; set; } = 0;
     [Export] public float StartFuel { get; set; } = 60f;
 
-    /// <summary>Off: only scrap uses the hold. On: each unit of fuel also takes one unit of hold space.</summary>
-    [Export] public bool FuelUsesHold { get; set; } = false;
+    /// <summary>On: each unit of fuel takes one unit of hold space, like scrap. Off: only scrap uses the hold.</summary>
+    [Export] public bool FuelUsesHold { get; set; } = true;
 
     /// <summary>Fuel used per metre driven. 0.02 means a full tank of 100 lasts 5000 m.</summary>
     [Export] public float FuelPerMetre { get; set; } = 0.02f;

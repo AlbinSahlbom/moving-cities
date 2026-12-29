@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1")
-HoldCapacity = 100
+HoldCapacity = 150
 FuelTankSize = 100.0
 StartScrap = 0
 StartFuel = 60.0
-FuelUsesHold = false
+FuelUsesHold = true
 FuelPerMetre = 0.02
 EmptyFuelSpeedFactor = 0.2
